@@ -2,5 +2,7 @@
 <project version="4">
   <component name="VcsDirectoryMappings">
     <mapping directory="" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/zooh" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/zooh_V3/zooh" vcs="Git" />
   </component>
 </project>
