@@ -3,6 +3,7 @@ import { useRouter } from "expo-router";
 import { useState } from "react";
 import { ScrollView, StyleSheet, Text } from "react-native";
 import { Feld } from "@/components/feld";
+import { LiveText } from "@/components/live-text";
 import { PrimaerButton } from "@/components/primaer-button";
 import { Zaehler } from "@/components/zaehler";
 import { abstand, farben } from "@/theme";
@@ -26,7 +27,7 @@ export default function Gruppenbesuch() {
       contentContainerStyle={styles.inhalt}
       keyboardShouldPersistTaps="handled"
     >
-      <Text style={styles.titel}>Gruppenbesuch</Text>
+      <Text style={styles.titel} accessibilityRole="header">Gruppenbesuch</Text>
       <Feld
         label="Gruppenname"
         placeholder="Klasse 3b"
@@ -39,11 +40,11 @@ export default function Gruppenbesuch() {
         fehler={fehler}
       />
       <Zaehler label="Personen" wert={personen} onChange={setPersonen} max={MAX_PERSONEN} />
-      <Text style={styles.text}>
+      <LiveText style={styles.text}>
         {personen > 0
           ? `${personen} QR-Codes werden erstellt (einer pro Person).`
           : "Wählen Sie die Anzahl Personen mit «+»."}
-      </Text>
+      </LiveText>
       <PrimaerButton
         titel="QR-Codes erstellen"
         deaktiviert={!bereit}
@@ -54,6 +55,11 @@ export default function Gruppenbesuch() {
           })
         }
       />
+      {!bereit ? (
+        <Text style={styles.hinweis}>
+          Der Button wird aktiv, sobald Gruppenname und Personen gewählt sind.
+        </Text>
+      ) : null}
     </ScrollView>
   );
 }
@@ -62,4 +68,5 @@ const styles = StyleSheet.create({
   inhalt: { padding: abstand.m, gap: abstand.l },
   titel: { fontSize: 24, fontWeight: "700", color: farben.text },
   text: { fontSize: 16, color: farben.text },
+  hinweis: { fontSize: 14, color: farben.textSekundaer },
 });

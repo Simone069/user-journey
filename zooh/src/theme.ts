@@ -2,7 +2,7 @@ export const farben = {
   hintergrund: "#FFFFFF",
   text: "#1A1A1A",
   textSekundaer: "#555555",
-  rahmen: "#9E9E9E",
+  rahmen: "#757575",
   flaeche: "#EEEEEE",
   primaer: "#1B5E20",
   primaerText: "#FFFFFF",

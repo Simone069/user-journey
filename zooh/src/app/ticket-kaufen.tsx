@@ -3,6 +3,7 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
 import { ScrollView, StyleSheet, Text } from "react-native";
 import { Feld } from "@/components/feld";
+import { LiveText } from "@/components/live-text";
 import { PrimaerButton } from "@/components/primaer-button";
 import { Zaehler } from "@/components/zaehler";
 import { abstand, farben } from "@/theme";
@@ -34,9 +35,9 @@ export default function TicketKaufen() {
       contentContainerStyle={styles.inhalt}
       keyboardShouldPersistTaps="handled"
     >
-      <Text style={styles.titel}>Ticket kaufen</Text>
+      <Text style={styles.titel} accessibilityRole="header">Ticket kaufen</Text>
       <Zaehler label="Personen" wert={anzahl} onChange={setAnzahl} />
-      <Text style={styles.total}>Total: CHF {total}</Text>
+      <LiveText style={styles.total}>{`Total: CHF ${total}`}</LiveText>
       {anzahl === 0 ? (
         <Text style={styles.hinweis}>Wählen Sie mindestens eine Person mit «+».</Text>
       ) : null}
@@ -46,12 +47,15 @@ export default function TicketKaufen() {
         keyboardType="email-address"
         autoCapitalize="none"
         autoCorrect={false}
+        autoComplete="email"
+        textContentType="emailAddress"
         value={email}
         onChangeText={setEmail}
         fehler={fehler}
       />
       <PrimaerButton
         titel="Jetzt bezahlen"
+        hinweis="Öffnet Mein Ticket"
         deaktiviert={!bereit}
         onPress={() =>
           router.push({

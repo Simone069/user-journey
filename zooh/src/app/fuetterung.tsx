@@ -16,7 +16,7 @@ export default function Fuetterung() {
       contentInsetAdjustmentBehavior="automatic"
       contentContainerStyle={styles.inhalt}
     >
-      <Text style={styles.titel}>Fütterung</Text>
+      <Text style={styles.titel} accessibilityRole="header">Fütterung</Text>
       <Text style={styles.text}>Fütterungszeiten heute</Text>
       {programm.map((p) => (
         <Link
@@ -27,7 +27,7 @@ export default function Fuetterung() {
           {p.zeit} Uhr: {p.titel}
         </Link>
       ))}
-      <Platzhalter label="Foto des Tieres" hoehe={120} />
+      <Platzhalter label="Foto des Tieres" hoehe={120} dekorativ />
       <View style={styles.zeile}>
         <Text style={styles.text}>Erinnerung vor der Fütterung</Text>
         <Switch
@@ -50,6 +50,11 @@ const styles = StyleSheet.create({
   text: { fontSize: 16, color: farben.text },
   hinweis: { fontSize: 16, color: farben.textSekundaer },
   erfolg: { fontSize: 16, color: farben.primaer },
-  link: { fontSize: 18, color: farben.primaer, paddingVertical: abstand.s },
+  link: {
+    fontSize: 18,
+    color: farben.primaer,
+    paddingVertical: 14,
+    textDecorationLine: "underline",
+  },
   zeile: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
 });

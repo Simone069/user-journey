@@ -2,6 +2,7 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
 import { ScrollView, StyleSheet, Text } from "react-native";
+import { LiveText } from "@/components/live-text";
 import { Platzhalter } from "@/components/platzhalter";
 import { PrimaerButton } from "@/components/primaer-button";
 import { abstand, farben } from "@/theme";
@@ -22,7 +23,7 @@ export default function Tickets() {
         contentInsetAdjustmentBehavior="automatic"
         contentContainerStyle={styles.inhalt}
       >
-        <Text style={styles.titel}>Mein Ticket</Text>
+        <Text style={styles.titel} accessibilityRole="header">Mein Ticket</Text>
         <Text style={styles.text}>Sie haben noch kein Ticket gekauft.</Text>
         <PrimaerButton titel="Ticket kaufen" onPress={() => router.push("/ticket-kaufen")} />
       </ScrollView>
@@ -34,14 +35,20 @@ export default function Tickets() {
       contentInsetAdjustmentBehavior="automatic"
       contentContainerStyle={styles.inhalt}
     >
-      <Text style={styles.titel}>Mein Ticket</Text>
+      <Text style={styles.titel} accessibilityRole="header">Mein Ticket</Text>
       <Text style={styles.erfolg}>Bezahlt: CHF {total}. Das Ticket ist gültig.</Text>
-      <Platzhalter label="QR-Code des Tickets (gross, gut scanbar)" hoehe={240} />
+      <Platzhalter
+        label="QR-Code des Tickets (gross, gut scanbar)"
+        beschreibung={`QR-Code des Tickets für ${anzahl} ${Number(anzahl) === 1 ? "Person" : "Personen"}. Am Drehkreuz an den Scanner halten.`}
+        hoehe={240}
+      />
       <Text style={styles.text}>Anzahl Personen: {anzahl}</Text>
       {email ? <Text style={styles.text}>Bestätigung an: {email}</Text> : null}
       <PrimaerButton titel="Ticket zeigen" onPress={() => setGezeigt(true)} />
       {gezeigt ? (
-        <Text style={styles.erfolg}>Ticket am Drehkreuz bereit: QR-Code an den Scanner halten.</Text>
+        <LiveText style={styles.erfolg} beimErscheinen>
+          Ticket am Drehkreuz bereit: QR-Code an den Scanner halten.
+        </LiveText>
       ) : null}
       <PrimaerButton titel="Zurück zum Start" onPress={() => router.dismissTo("/")} />
     </ScrollView>

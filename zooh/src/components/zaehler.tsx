@@ -14,6 +14,7 @@ export function Zaehler({ label, wert, onChange, max = 10 }: Props) {
       accessibilityRole="button"
       accessibilityLabel={`${label}: ${name}`}
       onPress={() => onChange(neu)}
+      style={styles.knopfFlaeche}
     >
       <Text style={styles.knopf}>{zeichen}</Text>
     </Pressable>
@@ -29,7 +30,9 @@ export function Zaehler({ label, wert, onChange, max = 10 }: Props) {
 }
 
 const styles = StyleSheet.create({
-  zeile: { flexDirection: "row", alignItems: "center", gap: abstand.m },
+  // flexWrap: bei grosser Systemschrift bricht die Zeile um, statt abgeschnitten zu werden.
+  zeile: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: abstand.m },
   text: { fontSize: 16, color: farben.text },
-  knopf: { fontSize: 28, color: farben.text, padding: abstand.s },
+  knopfFlaeche: { minWidth: 48, minHeight: 48, alignItems: "center", justifyContent: "center" },
+  knopf: { fontSize: 28, color: farben.text, textAlign: "center" },
 });
