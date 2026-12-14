@@ -5,7 +5,7 @@ import { abstand, farben } from "@/theme";
 export default function Start() {
   return (
     <View style={styles.inhalt}>
-      <Text style={styles.titel}>Zooh!</Text>
+      <Text style={styles.titel} accessibilityRole="header">Zooh!</Text>
       <Text style={styles.untertitel}>Klickprototyp, Iteration 1</Text>
       <Link href="/ticket-kaufen" style={styles.link}>
         Ticket kaufen

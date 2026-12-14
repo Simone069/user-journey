@@ -16,7 +16,7 @@ export default function Fuetterung() {
       contentInsetAdjustmentBehavior="automatic"
       contentContainerStyle={styles.inhalt}
     >
-      <Text style={styles.titel}>Fütterung</Text>
+      <Text style={styles.titel} accessibilityRole="header">Fütterung</Text>
       <Text style={styles.text}>Fütterungszeiten heute</Text>
       {programm.map((p) => (
         <Link

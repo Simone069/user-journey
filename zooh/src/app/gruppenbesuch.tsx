@@ -26,7 +26,7 @@ export default function Gruppenbesuch() {
       contentContainerStyle={styles.inhalt}
       keyboardShouldPersistTaps="handled"
     >
-      <Text style={styles.titel}>Gruppenbesuch</Text>
+      <Text style={styles.titel} accessibilityRole="header">Gruppenbesuch</Text>
       <Feld
         label="Gruppenname"
         placeholder="Klasse 3b"

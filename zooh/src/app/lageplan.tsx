@@ -12,7 +12,7 @@ export default function Lageplan() {
       contentInsetAdjustmentBehavior="automatic"
       contentContainerStyle={styles.inhalt}
     >
-      <Text style={styles.titel}>Lageplan</Text>
+      <Text style={styles.titel} accessibilityRole="header">Lageplan</Text>
       <Platzhalter label="Karte des Zoos mit Standort" hoehe={240} />
       <Platzhalter label="Liste: Gehege und Fütterungsorte" hoehe={100} />
       <Text style={styles.text}>Nächste Fütterung finden: Route starten.</Text>

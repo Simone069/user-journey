@@ -34,7 +34,7 @@ export default function TicketKaufen() {
       contentContainerStyle={styles.inhalt}
       keyboardShouldPersistTaps="handled"
     >
-      <Text style={styles.titel}>Ticket kaufen</Text>
+      <Text style={styles.titel} accessibilityRole="header">Ticket kaufen</Text>
       <Zaehler label="Personen" wert={anzahl} onChange={setAnzahl} />
       <Text style={styles.total}>Total: CHF {total}</Text>
       {anzahl === 0 ? (

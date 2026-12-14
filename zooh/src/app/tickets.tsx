@@ -22,7 +22,7 @@ export default function Tickets() {
         contentInsetAdjustmentBehavior="automatic"
         contentContainerStyle={styles.inhalt}
       >
-        <Text style={styles.titel}>Mein Ticket</Text>
+        <Text style={styles.titel} accessibilityRole="header">Mein Ticket</Text>
         <Text style={styles.text}>Sie haben noch kein Ticket gekauft.</Text>
         <PrimaerButton titel="Ticket kaufen" onPress={() => router.push("/ticket-kaufen")} />
       </ScrollView>
@@ -34,7 +34,7 @@ export default function Tickets() {
       contentInsetAdjustmentBehavior="automatic"
       contentContainerStyle={styles.inhalt}
     >
-      <Text style={styles.titel}>Mein Ticket</Text>
+      <Text style={styles.titel} accessibilityRole="header">Mein Ticket</Text>
       <Text style={styles.erfolg}>Bezahlt: CHF {total}. Das Ticket ist gültig.</Text>
       <Platzhalter label="QR-Code des Tickets (gross, gut scanbar)" hoehe={240} />
       <Text style={styles.text}>Anzahl Personen: {anzahl}</Text>
