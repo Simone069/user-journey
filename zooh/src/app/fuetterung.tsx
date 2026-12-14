@@ -50,6 +50,11 @@ const styles = StyleSheet.create({
   text: { fontSize: 16, color: farben.text },
   hinweis: { fontSize: 16, color: farben.textSekundaer },
   erfolg: { fontSize: 16, color: farben.primaer },
-  link: { fontSize: 18, color: farben.primaer, paddingVertical: abstand.s },
+  link: {
+    fontSize: 18,
+    color: farben.primaer,
+    paddingVertical: 14,
+    textDecorationLine: "underline",
+  },
   zeile: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
 });

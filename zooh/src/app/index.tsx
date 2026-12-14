@@ -30,5 +30,10 @@ const styles = StyleSheet.create({
   inhalt: { padding: abstand.m, gap: abstand.m },
   titel: { fontSize: 24, fontWeight: "700", color: farben.text },
   untertitel: { fontSize: 16, color: farben.textSekundaer },
-  link: { fontSize: 18, color: farben.primaer, paddingVertical: abstand.s },
+  link: {
+    fontSize: 18,
+    color: farben.primaer,
+    paddingVertical: 14,
+    textDecorationLine: "underline",
+  },
 });
