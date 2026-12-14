@@ -27,7 +27,7 @@ export default function Fuetterung() {
           {p.zeit} Uhr: {p.titel}
         </Link>
       ))}
-      <Platzhalter label="Foto des Tieres" hoehe={120} />
+      <Platzhalter label="Foto des Tieres" hoehe={120} dekorativ />
       <View style={styles.zeile}>
         <Text style={styles.text}>Erinnerung vor der Fütterung</Text>
         <Switch

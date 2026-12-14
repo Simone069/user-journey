@@ -37,7 +37,11 @@ export default function Tickets() {
     >
       <Text style={styles.titel} accessibilityRole="header">Mein Ticket</Text>
       <Text style={styles.erfolg}>Bezahlt: CHF {total}. Das Ticket ist gültig.</Text>
-      <Platzhalter label="QR-Code des Tickets (gross, gut scanbar)" hoehe={240} />
+      <Platzhalter
+        label="QR-Code des Tickets (gross, gut scanbar)"
+        beschreibung={`QR-Code des Tickets für ${anzahl} ${Number(anzahl) === 1 ? "Person" : "Personen"}. Am Drehkreuz an den Scanner halten.`}
+        hoehe={240}
+      />
       <Text style={styles.text}>Anzahl Personen: {anzahl}</Text>
       {email ? <Text style={styles.text}>Bestätigung an: {email}</Text> : null}
       <PrimaerButton titel="Ticket zeigen" onPress={() => setGezeigt(true)} />
