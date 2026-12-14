@@ -2,6 +2,7 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
 import { ScrollView, StyleSheet, Text } from "react-native";
+import { LiveText } from "@/components/live-text";
 import { Platzhalter } from "@/components/platzhalter";
 import { PrimaerButton } from "@/components/primaer-button";
 import { abstand, farben } from "@/theme";
@@ -41,7 +42,9 @@ export default function Tickets() {
       {email ? <Text style={styles.text}>Bestätigung an: {email}</Text> : null}
       <PrimaerButton titel="Ticket zeigen" onPress={() => setGezeigt(true)} />
       {gezeigt ? (
-        <Text style={styles.erfolg}>Ticket am Drehkreuz bereit: QR-Code an den Scanner halten.</Text>
+        <LiveText style={styles.erfolg} beimErscheinen>
+          Ticket am Drehkreuz bereit: QR-Code an den Scanner halten.
+        </LiveText>
       ) : null}
       <PrimaerButton titel="Zurück zum Start" onPress={() => router.dismissTo("/")} />
     </ScrollView>
