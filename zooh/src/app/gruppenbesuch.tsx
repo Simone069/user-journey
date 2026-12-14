@@ -55,6 +55,11 @@ export default function Gruppenbesuch() {
           })
         }
       />
+      {!bereit ? (
+        <Text style={styles.hinweis}>
+          Der Button wird aktiv, sobald Gruppenname und Personen gewählt sind.
+        </Text>
+      ) : null}
     </ScrollView>
   );
 }
@@ -63,4 +68,5 @@ const styles = StyleSheet.create({
   inhalt: { padding: abstand.m, gap: abstand.l },
   titel: { fontSize: 24, fontWeight: "700", color: farben.text },
   text: { fontSize: 16, color: farben.text },
+  hinweis: { fontSize: 14, color: farben.textSekundaer },
 });
