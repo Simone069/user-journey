@@ -55,6 +55,7 @@ export default function TicketKaufen() {
       />
       <PrimaerButton
         titel="Jetzt bezahlen"
+        hinweis="Öffnet Mein Ticket"
         deaktiviert={!bereit}
         onPress={() =>
           router.push({

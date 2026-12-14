@@ -20,7 +20,11 @@ export default function Lageplan() {
       />
       <Platzhalter label="Liste: Gehege und Fütterungsorte" hoehe={100} />
       <Text style={styles.text}>Nächste Fütterung finden: Route starten.</Text>
-      <PrimaerButton titel="Route starten" onPress={() => router.push("/fuetterung")} />
+      <PrimaerButton
+        titel="Route starten"
+        hinweis="Öffnet die Fütterungszeiten"
+        onPress={() => router.push("/fuetterung")}
+      />
     </ScrollView>
   );
 }
